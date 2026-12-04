@@ -1,23 +1,25 @@
 model:
-  base_weights: "yolo26n.pt"
-  weights: "models/aegis_v0.1-alpha.pt"
-  imgsz: 640
+  base_weights: "models/aegis_v0.2-alpha.pt"
+  weights: "models/aegis_v0.2-alpha.pt"
+  imgsz: 960
   conf_threshold: 0.30
   iou_threshold: 0.45
   device: 0
 
 training:
   data_yaml: "datasets/aerial/unified/data.yaml"
-  epochs: 30
-  batch: 8
+  epochs: 15
+  batch: 4
   optimizer: "AdamW"
-  lr0: 0.002
-  warmup_epochs: 3.0
+  lr0: 0.0005
+  warmup_epochs: 1.0
+  scale: 0.5
+  mosaic: 1.0
   amp: true
-  workers: 0
-  patience: 10
-  project: "aegis_runs"
-  name: "aegis_v01"
+  workers: 4
+  patience: 6
+  project: "runs/detect/aegis_runs"
+  name: "aegis_v02_960"
 
 classes:
   0: "drone"
@@ -29,4 +31,4 @@ classes:
 video:
   source: 0
   save_output: true
-  output_path: "assets/output_v0.1.mp4"
+  output_path: "assets/output_v0.2.mp4"
